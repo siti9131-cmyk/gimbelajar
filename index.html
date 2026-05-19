@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPI Kearsipan - Kelas XI</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+* { font-family: 'Nunito', sans-serif; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes bounceIn { 0% { opacity: 0; transform: scale(0.3); } 50% { transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(300px) rotate(720deg); opacity: 0; } }
+.animate-fadeInUp { animation: fadeInUp 0.6s ease forwards; }
+.animate-pulse-slow { animation: pulse 2s ease-in-out infinite; }
+.animate-slideIn { animation: slideIn 0.4s ease forwards; }
+.animate-bounceIn { animation: bounceIn 0.6s ease forwards; }
+.btn-hover { transition: transform 0.2s, box-shadow 0.2s; }
+.btn-hover:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.3); }
+.btn-hover:active { transform: translateY(0); }
+.screen { display: none; height: 100%; overflow-y: auto; }
+.screen.active { display: flex; flex-direction: column; }
+.tab-active { background: #2563eb; color: white; }
+.drag-word { cursor: grab; user-select: none; }
+.drag-word:active { cursor: grabbing; }
+.drop-zone { min-height: 36px; border: 2px dashed #93c5fd; border-radius: 8px; transition: background 0.2s; }
+.drop-zone.over { background: #dbeafe; border-color: #2563eb; }
+.mark-word { cursor: pointer; padding: 2px 4px; border-radius: 4px; transition: background 0.2s; }
+.mark-word.selected { background: #fbbf24; }
+.mark-word.correct { background: #86efac; }
+.mark-word.incorrect { background: #fca5a5; }
+.confetti-piece { position: fixed; width: 10px; height: 10px; animation: confetti 1.5s ease forwards; pointer-events: none; z-index: 9999; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full" style="background-image: url('https://i.imgur.com/1nyePax.jpeg'); background-size: cover; background-position: center; background-attachment: fixed;">
+  <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(226, 232, 240, 0.75) 0%, rgba(241, 245, 250, 0.75) 50%, rgba(226, 232, 240, 0.75) 100%); z-index: -1;"></div><!-- SPLASH SCREEN -->
+  <div id="splash" class="screen active items-center justify-center p-6 text-center">
+   <div class="animate-fadeInUp">
+    <div class="text-6xl mb-4">
+     📚
+    </div>
+    <h1 id="splashTitle" class="text-4xl md:text-5xl font-black text-blue-700 mb-2">Media Pembelajaran Interaktif</h1>
+    <h2 id="splashSubtitle" class="text-2xl md:text-3xl font-bold text-blue-500 mb-2">Kearsipan</h2>
+    <p class="text-lg text-gray-600 mb-1">Dasar-dasar Program Keahlian Manajemen Perkantoran</p>
+    <p class="text-md text-gray-500 mb-6">Kelas XI</p><button onclick="showScreen('menu')" class="btn-hover bg-blue-600 text-white px-10 py-4 rounded-xl text-xl font-bold shadow-lg animate-pulse-slow">🚀 MULAI</button>
+    <p class="mt-8 text-sm text-gray-400">Pengembang: Suci Mega Dian Sari © 2026</p>
+   </div>
+  </div><!-- MENU UTAMA -->
+  <div id="menu" class="screen items-center justify-center p-6">
+   <div class="w-full max-w-lg">
+    <h2 class="text-3xl font-black text-blue-700 text-center mb-8">Menu Utama</h2>
+    <div class="grid grid-cols-2 gap-4"><button onclick="showScreen('beranda')" class="btn-hover bg-white border-2 border-blue-200 rounded-2xl p-6 text-center shadow-md">
+      <div class="text-4xl mb-2">
+       🏠
+      </div>
+      <div class="font-bold text-blue-700">
+       BERANDA
+      </div></button> <button onclick="showScreen('materi')" class="btn-hover bg-white border-2 border-blue-200 rounded-2xl p-6 text-center shadow-md">
+      <div class="text-4xl mb-2">
+       📖
+      </div>
+      <div class="font-bold text-blue-700">
+       MATERI
+      </div></button> <button onclick="showScreen('simulasi')" class="btn-hover bg-white border-2 border-blue-200 rounded-2xl p-6 text-center shadow-md">
+      <div class="text-4xl mb-2">
+       🧪
+      </div>
+      <div class="font-bold text-blue-700">
+       SIMULASI
+      </div></button> <button onclick="showScreen('kuis')" class="btn-hover bg-white border-2 border-blue-200 rounded-2xl p-6 text-center shadow-md">
+      <div class="text-4xl mb-2">
+       🎮
+      </div>
+      <div class="font-bold text-blue-700">
+       KUIS
+      </div></button>
+    </div><!-- Settings -->
+    <div class="mt-6 bg-white rounded-xl p-4 shadow border border-blue-100">
+     <div class="flex items-center justify-between mb-2"><span class="font-bold text-gray-700">🎵 Musik</span> <button id="musicToggle" onclick="toggleMusic()" class="btn-hover px-4 py-1 rounded-lg bg-blue-600 text-white text-sm font-bold">ON</button>
+     </div>
+     <div class="flex items-center gap-3"><span class="text-sm text-gray-500">Volume</span> <input type="range" id="volumeSlider" min="0" max="100" value="50" oninput="setVolume(this.value)" class="flex-1">
+     </div>
+    </div>
+    <p class="text-center mt-4 text-xs text-gray-400">Pengembang: Suci Mega Dian Sari © 2026</p>
+   </div>
+  </div><!-- BERANDA -->
+  <div id="beranda" class="screen p-6"><button onclick="showScreen('menu')" class="fixed top-4 left-4 btn-hover bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-bold shadow z-50">🏠 HOME</button>
+   <div class="max-w-2xl mx-auto mt-14">
+    <h2 class="text-3xl font-black text-blue-700 mb-4 animate-fadeInUp">Selamat Datang! 👋</h2>
+    <div class="bg-white rounded-2xl p-6 shadow-lg border border-blue-100 animate-slideIn">
+     <h3 class="font-bold text-lg text-blue-600 mb-3">Tentang Media Ini</h3>
+     <p class="text-gray-700 mb-4">Media Pembelajaran Interaktif ini dirancang untuk membantu siswa Kelas XI memahami <strong>Jenis-jenis Arsip</strong> dalam mata pelajaran Dasar-dasar Program Keahlian Manajemen Perkantoran.</p>
+     <h3 class="font-bold text-lg text-blue-600 mb-3">Tujuan Pembelajaran</h3>
+     <p class="text-gray-700 mb-4">Setelah mempelajari materi ini, siswa dapat <strong>mengidentifikasi jenis-jenis arsip</strong> dengan tepat.</p>
+     <h3 class="font-bold text-lg text-blue-600 mb-3">Petunjuk Penggunaan</h3>
+     <ul class="list-disc list-inside text-gray-700 space-y-1">
+      <li><strong>MATERI</strong> - Pelajari materi jenis-jenis arsip</li>
+      <li><strong>SIMULASI</strong> - Uji pemahaman dengan 10 soal interaktif</li>
+      <li><strong>KUIS</strong> - Mainkan 4 game edukatif bertingkat</li>
+     </ul>
+    </div>
+   </div>
+  </div><!-- MATERI -->
+  <div id="materi" class="screen p-6"><button onclick="showScreen('menu')" class="fixed top-4 left-4 btn-hover bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-bold shadow z-50">🏠 HOME</button>
+   <div class="max-w-2xl mx-auto mt-14">
+    <h2 class="text-3xl font-black text-blue-700 mb-4">📖 Materi: Jenis-jenis Arsip</h2>
+    <div class="flex gap-2 mb-4 flex-wrap"><button onclick="showTab(0)" class="tab-btn btn-hover px-4 py-2 rounded-lg font-bold text-sm tab-active">Pengertian</button> <button onclick="showTab(1)" class="tab-btn btn-hover px-4 py-2 rounded-lg font-bold text-sm bg-gray-200">Berdasarkan Fungsi</button> <button onclick="showTab(2)" class="tab-btn btn-hover px-4 py-2 rounded-lg font-bold text-sm bg-gray-200">Berdasarkan Sifat</button> <button onclick="showTab(3)" class="tab-btn btn-hover px-4 py-2 rounded-lg font-bold text-sm bg-gray-200">Berdasarkan Bentuk</button>
+    </div>
+    <div id="tabContent" class="bg-white rounded-2xl p-6 shadow-lg border border-blue-100 animate-slideIn"></div>
+   </div>
+  </div><!-- SIMULASI -->
+  <div id="simulasi" class="screen p-6"><button onclick="showScreen('menu')" class="fixed top-4 left-4 btn-hover bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-bold shadow z-50">🏠 HOME</button>
+   <div class="max-w-2xl mx-auto mt-14 w-full">
+    <div id="simIntro">
+     <h2 class="text-3xl font-black text-blue-700 mb-4">🧪 Simulasi Uji Pemahaman</h2>
+     <p class="text-gray-600 mb-4">Jawab 10 soal interaktif. Nilai akan tersimpan otomatis.</p>
+     <div class="mb-4"><label class="font-bold text-gray-700 block mb-2">Masukkan Nama Anda:</label> <input type="text" id="studentName" placeholder="Nama Lengkap..." class="w-full px-4 py-3 border-2 border-blue-200 rounded-xl text-lg focus:outline-none focus:border-blue-500" autocomplete="off">
+     </div><button onclick="startSimulasi()" class="btn-hover bg-blue-600 text-white px-8 py-3 rounded-xl font-bold text-lg shadow">Mulai Simulasi →</button>
+    </div>
+    <div id="simQuestions" class="hidden"></div>
+    <div id="simResult" class="hidden"></div>
+   </div>
+  </div><!-- KUIS -->
+  <div id="kuis" class="screen p-6"><button onclick="showScreen('menu')" class="fixed top-4 left-4 btn-hover bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-bold shadow z-50">🏠 HOME</button>
+   <div class="max-w-2xl mx-auto mt-14 w-full">
+    <div id="kuisMenu">
+     <h2 class="text-3xl font-black text-blue-700 mb-4">🎮 Kuis Interaktif</h2>
+     <p class="text-gray-600 mb-4">Pilih salah satu game di bawah ini (masing-masing 5 level):</p>
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><button onclick="startGame(1)" class="btn-hover bg-white border-2 border-blue-200 rounded-2xl p-5 text-left shadow">
+       <div class="text-2xl mb-1">
+        🧩
+       </div>
+       <div class="font-bold text-blue-700">
+        Tebak Jenis Arsip
+       </div>
+       <div class="text-sm text-gray-500">
+        Pilihan Ganda
+       </div></button> <button onclick="startGame(2)" class="btn-hover bg-white border-2 border-blue-200 rounded-2xl p-5 text-left shadow">
+       <div class="text-2xl mb-1">
+        🔤
+       </div>
+       <div class="font-bold text-blue-700">
+        Susun Kata
+       </div>
+       <div class="text-sm text-gray-500">
+        Isi Jawaban
+       </div></button> <button onclick="startGame(3)" class="btn-hover bg-white border-2 border-blue-200 rounded-2xl p-5 text-left shadow">
+       <div class="text-2xl mb-1">
+        ✅
+       </div>
+       <div class="font-bold text-blue-700">
+        Benar atau Salah
+       </div>
+       <div class="text-sm text-gray-500">
+        True / False
+       </div></button> <button onclick="startGame(4)" class="btn-hover bg-white border-2 border-blue-200 rounded-2xl p-5 text-left shadow">
+       <div class="text-2xl mb-1">
+        🎯
+       </div>
+       <div class="font-bold text-blue-700">
+        Cocokkan Pasangan
+       </div>
+       <div class="text-sm text-gray-500">
+        Matching
+       </div></button>
+     </div>
+    </div>
+    <div id="kuisGame" class="hidden"></div>
+   </div>
+  </div><!-- SERTIFIKAT -->
+  <div id="sertifikat" class="screen items-center justify-center p-6"><button onclick="showScreen('menu')" class="fixed top-4 left-4 btn-hover bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-bold shadow z-50">🏠 HOME</button>
+   <div class="bg-white border-4 border-blue-600 rounded-3xl p-8 max-w-lg w-full text-center shadow-2xl animate-bounceIn">
+    <div class="text-5xl mb-3">
+     🏆
+    </div>
+    <h2 class="text-2xl font-black text-blue-700 mb-1">SERTIFIKAT PENCAPAIAN</h2>
+    <p class="text-gray-500 mb-4">Media Pembelajaran Interaktif - Kearsipan</p>
+    <div class="border-t-2 border-b-2 border-blue-200 py-4 my-4">
+     <p class="text-gray-600">Diberikan kepada:</p>
+     <p id="certName" class="text-2xl font-black text-blue-800 mt-1"></p>
+    </div>
+    <p class="text-gray-600">Telah menyelesaikan simulasi dengan nilai:</p>
+    <p id="certScore" class="text-4xl font-black text-green-600 mt-2"></p>
+    <p class="mt-4 text-sm text-gray-400">Pengembang: Suci Mega Dian Sari © 2026</p>
+   </div>
+  </div>
+  <script>
+// ===== AUDIO SYSTEM =====
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+let musicOn = true;
+let volume = 0.5;
+let musicInterval;
+
+function getAudioCtx() { if (!audioCtx) audioCtx = new AudioCtx(); return audioCtx; }
+
+function playClick() {
+  try {
+    const ctx = getAudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = 800;
+    g.gain.value = volume * 0.3;
+    o.start(); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+    o.stop(ctx.currentTime + 0.1);
+  } catch(e) {}
+}
+
+function playCorrect() {
+  try {
+    const ctx = getAudioCtx();
+    [523, 659, 784].forEach((f, i) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = f; g.gain.value = volume * 0.2;
+      o.start(ctx.currentTime + i * 0.1);
+      o.stop(ctx.currentTime + i * 0.1 + 0.2);
+    });
+  } catch(e) {}
+}
+
+function playWrong() {
+  try {
+    const ctx = getAudioCtx();
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = 'sawtooth'; o.frequency.value = 200; g.gain.value = volume * 0.2;
+    o.start(); o.stop(getAudioCtx().currentTime + 0.3);
+  } catch(e) {}
+}
+
+function startMusic() {
+  if (musicInterval) return;
+  const notes = [392, 440, 494, 523, 494, 440, 392, 330];
+  let i = 0;
+  musicInterval = setInterval(() => {
+    if (!musicOn) return;
+    try {
+      const ctx = getAudioCtx();
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = 'sine'; o.frequency.value = notes[i % notes.length];
+      g.gain.value = volume * 0.08;
+      o.start(); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      o.stop(ctx.currentTime + 0.4);
+      i++;
+    } catch(e) {}
+  }, 500);
+}
+
+function toggleMusic() {
+  musicOn = !musicOn;
+  document.getElementById('musicToggle').textContent = musicOn ? 'ON' : 'OFF';
+  document.getElementById('musicToggle').className = musicOn ? 'btn-hover px-4 py-1 rounded-lg bg-blue-600 text-white text-sm font-bold' : 'btn-hover px-4 py-1 rounded-lg bg-gray-400 text-white text-sm font-bold';
+  if (musicOn) startMusic(); else { clearInterval(musicInterval); musicInterval = null; }
+}
+
+function setVolume(v) { volume = v / 100; }
+
+// ===== NAVIGATION =====
+function showScreen(id) {
+  playClick();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'menu') startMusic();
+  if (id === 'materi') showTab(0);
+}
+
+// ===== MATERI TABS =====
+const materiContent = [
+  `<h3 class="font-bold text-xl text-blue-700 mb-3">📌 Pengertian Arsip</h3>
+  <p class="text-gray-700 mb-3"><strong>Arsip</strong> adalah kumpulan dokumen berupa surat, naskah, foto, rekaman, atau media lainnya yang dibuat atau diterima oleh organisasi/perorangan dan disimpan secara sistematis karena memiliki nilai guna.</p>
+  <p class="text-gray-700 mb-3">Menurut <strong>UU No. 43 Tahun 2009</strong>, arsip adalah rekaman kegiatan atau peristiwa dalam berbagai bentuk dan media sesuai dengan perkembangan teknologi informasi dan komunikasi.</p>
+  <div class="bg-blue-50 p-4 rounded-xl mt-3"><p class="text-blue-800 font-semibold">💡 Arsip berbeda dengan dokumen biasa karena arsip memiliki <em>nilai guna</em> dan disimpan secara <em>teratur</em>.</p></div>`,
+
+  `<h3 class="font-bold text-xl text-blue-700 mb-3">📂 Arsip Berdasarkan Fungsinya</h3>
+  <div class="space-y-3">
+    <div class="bg-blue-50 p-4 rounded-xl"><strong class="text-blue-700">1. Arsip Dinamis</strong><p class="text-gray-700 mt-1">Arsip yang masih digunakan dalam kegiatan sehari-hari organisasi.</p>
+      <ul class="list-disc list-inside text-gray-600 mt-1 text-sm"><li>Arsip Aktif - sering digunakan</li><li>Arsip Inaktif - jarang digunakan tapi masih disimpan</li></ul>
+    </div>
+    <div class="bg-green-50 p-4 rounded-xl"><strong class="text-green-700">2. Arsip Statis</strong><p class="text-gray-700 mt-1">Arsip yang sudah tidak digunakan lagi tetapi memiliki nilai kesejarahan dan disimpan permanen (contoh: di ANRI).</p></div>
+  </div>`,
+
+  `<h3 class="font-bold text-xl text-blue-700 mb-3">🔒 Arsip Berdasarkan Sifatnya</h3>
+  <div class="space-y-3">
+    <div class="bg-yellow-50 p-3 rounded-xl"><strong>1. Arsip Biasa</strong> - Tidak rahasia, boleh diketahui siapa saja</div>
+    <div class="bg-orange-50 p-3 rounded-xl"><strong>2. Arsip Penting</strong> - Berkaitan dengan operasional, perlu dijaga</div>
+    <div class="bg-red-50 p-3 rounded-xl"><strong>3. Arsip Rahasia</strong> - Hanya boleh diakses pihak tertentu</div>
+    <div class="bg-purple-50 p-3 rounded-xl"><strong>4. Arsip Sangat Rahasia</strong> - Hanya pimpinan tertinggi yang boleh mengakses</div>
+    <div class="bg-gray-50 p-3 rounded-xl"><strong>5. Arsip Vital</strong> - Sangat penting bagi kelangsungan organisasi</div>
+  </div>`,
+
+  `<h3 class="font-bold text-xl text-blue-700 mb-3">📋 Arsip Berdasarkan Bentuknya</h3>
+  <div class="space-y-3">
+    <div class="bg-blue-50 p-3 rounded-xl"><strong>1. Surat/Naskah</strong> - Dokumen tertulis (surat, laporan, memo)</div>
+    <div class="bg-green-50 p-3 rounded-xl"><strong>2. Peta/Denah</strong> - Gambar teknis, denah gedung</div>
+    <div class="bg-yellow-50 p-3 rounded-xl"><strong>3. Foto</strong> - Dokumentasi visual kegiatan</div>
+    <div class="bg-purple-50 p-3 rounded-xl"><strong>4. Rekaman Audio/Video</strong> - File suara atau video</div>
+    <div class="bg-pink-50 p-3 rounded-xl"><strong>5. Arsip Digital</strong> - File elektronik (email, database)</div>
+  </div>`
+];
+
+function showTab(idx) {
+  const btns = document.querySelectorAll('.tab-btn');
+  btns.forEach((b, i) => { b.className = i === idx ? 'tab-btn btn-hover px-4 py-2 rounded-lg font-bold text-sm tab-active' : 'tab-btn btn-hover px-4 py-2 rounded-lg font-bold text-sm bg-gray-200'; });
+  document.getElementById('tabContent').innerHTML = materiContent[idx];
+}
+
+// ===== SIMULASI =====
+const simQuestions = [
+  { type: 'pg', q: 'Arsip yang masih digunakan dalam kegiatan sehari-hari disebut...', options: ['Arsip Statis', 'Arsip Dinamis', 'Arsip Vital', 'Arsip Rahasia'], answer: 1 },
+  { type: 'pg', q: 'Arsip yang disimpan di ANRI karena memiliki nilai kesejarahan adalah...', options: ['Arsip Aktif', 'Arsip Inaktif', 'Arsip Statis', 'Arsip Biasa'], answer: 2 },
+  { type: 'pg', q: 'Yang termasuk arsip berdasarkan sifatnya adalah...', options: ['Arsip Dinamis', 'Arsip Digital', 'Arsip Rahasia', 'Arsip Statis'], answer: 2 },
+  { type: 'drag', q: 'Lengkapi: Arsip yang jarang digunakan tapi masih disimpan disebut Arsip ___', answer: 'Inaktif', words: ['Aktif', 'Inaktif', 'Statis', 'Vital'] },
+  { type: 'pg', q: 'UU yang mengatur tentang Kearsipan di Indonesia adalah...', options: ['UU No. 25/2009', 'UU No. 43/2009', 'UU No. 14/2008', 'UU No. 5/2014'], answer: 1 },
+  { type: 'drag', q: 'Arsip berupa email dan database termasuk Arsip ___', answer: 'Digital', words: ['Foto', 'Digital', 'Naskah', 'Peta'] },
+  { type: 'mark', q: 'Tandai kata yang merupakan jenis arsip berdasarkan FUNGSINYA:', text: 'Organisasi memiliki arsip dinamis yang aktif digunakan serta arsip statis yang disimpan permanen dan juga arsip rahasia untuk pimpinan', answers: ['dinamis', 'statis'] },
+  { type: 'pg', q: 'Arsip yang hanya boleh diakses oleh pimpinan tertinggi adalah...', options: ['Arsip Penting', 'Arsip Rahasia', 'Arsip Sangat Rahasia', 'Arsip Vital'], answer: 2 },
+  { type: 'mark', q: 'Tandai kata yang merupakan jenis arsip berdasarkan BENTUKNYA:', text: 'Kantor menyimpan arsip berupa surat dan memo juga foto kegiatan serta rekaman video rapat dan peta lokasi gedung', answers: ['surat', 'foto', 'rekaman', 'peta'] },
+  { type: 'pg', q: 'Arsip yang sangat penting bagi kelangsungan organisasi disebut...', options: ['Arsip Penting', 'Arsip Vital', 'Arsip Aktif', 'Arsip Dinamis'], answer: 1 }
+];
+
+let simCurrent = 0, simScore = 0, simAnswers = [];
+let studentName = '';
+
+function startSimulasi() {
+  studentName = document.getElementById('studentName').value.trim();
+  if (!studentName) { document.getElementById('studentName').focus(); return; }
+  playClick();
+  simCurrent = 0; simScore = 0; simAnswers = [];
+  document.getElementById('simIntro').classList.add('hidden');
+  document.getElementById('simQuestions').classList.remove('hidden');
+  renderSimQuestion();
+}
+
+function renderSimQuestion() {
+  const q = simQuestions[simCurrent];
+  const container = document.getElementById('simQuestions');
+  let html = `<div class="animate-slideIn"><p class="text-sm text-blue-600 font-bold mb-2">Soal ${simCurrent + 1}/10</p>
+    <div class="bg-white rounded-2xl p-6 shadow-lg border border-blue-100">
+    <p class="font-bold text-lg text-gray-800 mb-4">${q.q}</p>`;
+
+  if (q.type === 'pg') {
+    html += `<div class="space-y-2">${q.options.map((o, i) => `<button onclick="answerSim(${i})" class="btn-hover w-full text-left px-4 py-3 rounded-xl border-2 border-blue-100 hover:border-blue-400 font-semibold text-gray-700">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>`;
+  } else if (q.type === 'drag') {
+    html += `<p class="text-gray-600 mb-3">Seret kata yang tepat ke kotak:</p>
+      <div id="dropZone" class="drop-zone p-3 mb-4 text-center text-gray-400" ondrop="dropWord(event)" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')">[ Letakkan jawaban di sini ]</div>
+      <div class="flex flex-wrap gap-2">${q.words.map(w => `<span draggable="true" ondragstart="event.dataTransfer.setData('text','${w}')" class="drag-word btn-hover bg-blue-100 text-blue-800 px-4 py-2 rounded-lg font-bold">${w}</span>`).join('')}</div>`;
+  } else if (q.type === 'mark') {
+    const words = q.text.split(' ');
+    html += `<p class="text-gray-600 mb-3">Klik kata-kata yang merupakan jawaban yang benar:</p>
+      <div id="markArea" class="leading-8">${words.map((w, i) => `<span class="mark-word" onclick="toggleMark(this,'${w.toLowerCase()}')">${w}</span> `).join('')}</div>
+      <button onclick="submitMark()" class="btn-hover mt-4 bg-blue-600 text-white px-6 py-2 rounded-xl font-bold">Kunci Jawaban</button>`;
+  }
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+
+function answerSim(idx) {
+  const q = simQuestions[simCurrent];
+  if (idx === q.answer) { simScore++; playCorrect(); } else { playWrong(); }
+  nextSimQuestion();
+}
+
+function dropWord(e) {
+  e.preventDefault();
+  const word = e.dataTransfer.getData('text');
+  const q = simQuestions[simCurrent];
+  document.getElementById('dropZone').textContent = word;
+  document.getElementById('dropZone').classList.remove('over');
+  setTimeout(() => {
+    if (word === q.answer) { simScore++; playCorrect(); } else { playWrong(); }
+    nextSimQuestion();
+  }, 500);
+}
+
+let markedWords = [];
+function toggleMark(el, word) {
+  playClick();
+  el.classList.toggle('selected');
+  if (markedWords.includes(word)) markedWords = markedWords.filter(w => w !== word);
+  else markedWords.push(word);
+}
+
+function submitMark() {
+  const q = simQuestions[simCurrent];
+  const correct = q.answers.every(a => markedWords.includes(a)) && markedWords.length === q.answers.length;
+  if (correct) { simScore++; playCorrect(); } else { playWrong(); }
+  markedWords = [];
+  nextSimQuestion();
+}
+
+function nextSimQuestion() {
+  simCurrent++;
+  if (simCurrent < 10) { renderSimQuestion(); }
+  else { showSimResult(); }
+}
+
+async function showSimResult() {
+  const pct = Math.round((simScore / 10) * 100);
+  document.getElementById('simQuestions').classList.add('hidden');
+  document.getElementById('simResult').classList.remove('hidden');
+  document.getElementById('simResult').innerHTML = `
+    <div class="animate-bounceIn text-center bg-white rounded-2xl p-8 shadow-lg border border-blue-100">
+      <div class="text-5xl mb-3">${pct >= 70 ? '🎉' : '💪'}</div>
+      <h3 class="text-2xl font-black text-blue-700 mb-2">Hasil Simulasi</h3>
+      <p class="text-gray-600">Nama: <strong>${studentName}</strong></p>
+      <p class="text-4xl font-black ${pct >= 70 ? 'text-green-600' : 'text-orange-500'} my-3">${pct}/100</p>
+      <p class="text-gray-500 mb-4">Benar: ${simScore}/10</p>
+      ${pct >= 70 ? `<button onclick="showCert()" class="btn-hover bg-green-600 text-white px-6 py-3 rounded-xl font-bold shadow">🏆 Lihat Sertifikat</button>` : `<button onclick="resetSim()" class="btn-hover bg-blue-600 text-white px-6 py-3 rounded-xl font-bold shadow">🔄 Coba Lagi</button>`}
+    </div>`;
+
+  // Save to Data SDK
+  const result = await window.dataSdk.create({
+    student_name: studentName,
+    score: pct,
+    total_questions: 10,
+    completed_at: new Date().toISOString()
+  });
+  if (result.isError) console.error('Failed to save score');
+  if (pct >= 70) spawnConfetti();
+}
+
+function resetSim() {
+  document.getElementById('simResult').classList.add('hidden');
+  document.getElementById('simIntro').classList.remove('hidden');
+  showScreen('simulasi');
+}
+
+function showCert() {
+  document.getElementById('certName').textContent = studentName;
+  document.getElementById('certScore').textContent = simScore * 10 + '/100';
+  showScreen('sertifikat');
+  spawnConfetti();
+}
+
+function spawnConfetti() {
+  const colors = ['#2563eb', '#fbbf24', '#10b981', '#ef4444', '#8b5cf6'];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + '%';
+    el.style.top = '-10px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDelay = Math.random() * 0.5 + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2000);
+  }
+}
+
+// ===== KUIS GAMES =====
+const gameData = {
+  1: [ // Tebak Jenis (PG)
+    { q: 'Surat masuk yang masih diproses termasuk arsip...', options: ['Statis', 'Aktif', 'Inaktif', 'Vital'], answer: 1 },
+    { q: 'Piagam kemerdekaan di museum nasional termasuk arsip...', options: ['Dinamis', 'Aktif', 'Statis', 'Biasa'], answer: 2 },
+    { q: 'Akta pendirian perusahaan termasuk arsip...', options: ['Biasa', 'Penting', 'Vital', 'Rahasia'], answer: 2 },
+    { q: 'Email internal perusahaan termasuk arsip berbentuk...', options: ['Naskah', 'Digital', 'Foto', 'Rekaman'], answer: 1 },
+    { q: 'Laporan keuangan yang sudah 5 tahun tidak digunakan termasuk arsip...', options: ['Aktif', 'Statis', 'Inaktif', 'Vital'], answer: 2 }
+  ],
+  2: [ // Susun Kata
+    { q: 'Arsip yang masih sering digunakan: Arsip ___', answer: 'aktif' },
+    { q: 'Lembaga penyimpan arsip nasional: ___', answer: 'anri' },
+    { q: 'Arsip bernilai sejarah disimpan secara ___', answer: 'permanen' },
+    { q: 'Arsip yang jarang digunakan: Arsip ___', answer: 'inaktif' },
+    { q: 'Arsip berupa file komputer: Arsip ___', answer: 'digital' }
+  ],
+  3: [ // Benar Salah
+    { q: 'Arsip dinamis terbagi menjadi arsip aktif dan inaktif.', answer: true },
+    { q: 'Arsip statis masih digunakan sehari-hari di kantor.', answer: false },
+    { q: 'Foto kegiatan termasuk arsip berdasarkan bentuknya.', answer: true },
+    { q: 'Arsip vital boleh dibuang setelah 1 tahun.', answer: false },
+    { q: 'ANRI adalah lembaga kearsipan nasional Indonesia.', answer: true }
+  ],
+  4: [ // Matching
+    { pairs: [['Arsip Aktif', 'Sering digunakan'], ['Arsip Statis', 'Bernilai sejarah'], ['Arsip Rahasia', 'Akses terbatas']] },
+    { pairs: [['Arsip Vital', 'Kelangsungan organisasi'], ['Arsip Inaktif', 'Jarang digunakan'], ['Arsip Biasa', 'Tidak rahasia']] },
+    { pairs: [['Surat', 'Naskah'], ['Email', 'Digital'], ['Denah', 'Peta']] },
+    { pairs: [['UU No. 43/2009', 'Kearsipan'], ['ANRI', 'Arsip Nasional'], ['Arsip Dinamis', 'Masih digunakan']] },
+    { pairs: [['Arsip Sangat Rahasia', 'Pimpinan tertinggi'], ['Arsip Penting', 'Operasional'], ['Rekaman Video', 'Audio Visual']] }
+  ]
+};
+
+let currentGame = 0, currentLevel = 0, gameScore = 0;
+
+function startGame(g) {
+  playClick();
+  currentGame = g; currentLevel = 0; gameScore = 0;
+  document.getElementById('kuisMenu').classList.add('hidden');
+  document.getElementById('kuisGame').classList.remove('hidden');
+  renderGameLevel();
+}
+
+function renderGameLevel() {
+  const container = document.getElementById('kuisGame');
+  const data = gameData[currentGame][currentLevel];
+  let html = `<div class="animate-slideIn"><p class="text-sm text-blue-600 font-bold mb-2">Level ${currentLevel + 1}/5 | Skor: ${gameScore}</p><div class="bg-white rounded-2xl p-6 shadow-lg border border-blue-100">`;
+
+  if (currentGame === 1) {
+    html += `<p class="font-bold text-lg text-gray-800 mb-4">${data.q}</p>
+      <div class="space-y-2">${data.options.map((o, i) => `<button onclick="gameAnswer1(${i})" class="btn-hover w-full text-left px-4 py-3 rounded-xl border-2 border-blue-100 hover:border-blue-400 font-semibold text-gray-700">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>`;
+  } else if (currentGame === 2) {
+    html += `<p class="font-bold text-lg text-gray-800 mb-4">${data.q}</p>
+      <input type="text" id="gameInput" placeholder="Ketik jawaban..." class="w-full px-4 py-3 border-2 border-blue-200 rounded-xl text-lg focus:outline-none focus:border-blue-500 mb-3" autocomplete="off">
+      <button onclick="gameAnswer2()" class="btn-hover bg-blue-600 text-white px-6 py-2 rounded-xl font-bold">Jawab</button>`;
+  } else if (currentGame === 3) {
+    html += `<p class="font-bold text-lg text-gray-800 mb-4">${data.q}</p>
+      <div class="flex gap-3">
+        <button onclick="gameAnswer3(true)" class="btn-hover flex-1 bg-green-100 border-2 border-green-300 text-green-700 px-4 py-3 rounded-xl font-bold text-lg">✅ BENAR</button>
+        <button onclick="gameAnswer3(false)" class="btn-hover flex-1 bg-red-100 border-2 border-red-300 text-red-700 px-4 py-3 rounded-xl font-bold text-lg">❌ SALAH</button>
+      </div>`;
+  } else if (currentGame === 4) {
+    const shuffled = [...data.pairs].sort(() => Math.random() - 0.5);
+    const rights = data.pairs.map(p => p[1]).sort(() => Math.random() - 0.5);
+    html += `<p class="font-bold text-gray-800 mb-3">Cocokkan pasangan yang benar:</p>
+      <div id="matchArea" class="space-y-2">${data.pairs.map((p, i) => `
+        <div class="flex items-center gap-2">
+          <span class="bg-blue-100 text-blue-800 px-3 py-2 rounded-lg font-bold text-sm flex-1">${p[0]}</span>
+          <select onchange="checkMatch()" class="match-select flex-1 px-3 py-2 border-2 border-blue-200 rounded-lg" data-correct="${p[1]}">
+            <option value="">Pilih...</option>${rights.map(r => `<option value="${r}">${r}</option>`).join('')}
+          </select>
+        </div>`).join('')}</div>
+      <button onclick="submitMatch()" class="btn-hover mt-4 bg-blue-600 text-white px-6 py-2 rounded-xl font-bold">Periksa</button>`;
+  }
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+
+function gameAnswer1(idx) {
+  const data = gameData[1][currentLevel];
+  if (idx === data.answer) { gameScore++; playCorrect(); } else { playWrong(); }
+  nextLevel();
+}
+
+function gameAnswer2() {
+  const val = document.getElementById('gameInput').value.trim().toLowerCase();
+  const data = gameData[2][currentLevel];
+  if (val === data.answer) { gameScore++; playCorrect(); } else { playWrong(); }
+  nextLevel();
+}
+
+function gameAnswer3(ans) {
+  const data = gameData[3][currentLevel];
+  if (ans === data.answer) { gameScore++; playCorrect(); } else { playWrong(); }
+  nextLevel();
+}
+
+function submitMatch() {
+  const selects = document.querySelectorAll('.match-select');
+  let allCorrect = true;
+  selects.forEach(s => { if (s.value !== s.dataset.correct) allCorrect = false; });
+  if (allCorrect) { gameScore++; playCorrect(); } else { playWrong(); }
+  nextLevel();
+}
+
+function nextLevel() {
+  currentLevel++;
+  if (currentLevel < 5) { renderGameLevel(); }
+  else {
+    const container = document.getElementById('kuisGame');
+    container.innerHTML = `<div class="animate-bounceIn text-center bg-white rounded-2xl p-8 shadow-lg border border-blue-100">
+      <div class="text-5xl mb-3">${gameScore >= 3 ? '🌟' : '💪'}</div>
+      <h3 class="text-2xl font-black text-blue-700 mb-2">Game Selesai!</h3>
+      <p class="text-4xl font-black ${gameScore >= 3 ? 'text-green-600' : 'text-orange-500'} my-3">${gameScore}/5</p>
+      <div class="flex gap-3 justify-center mt-4">
+        <button onclick="startGame(${currentGame})" class="btn-hover bg-blue-600 text-white px-6 py-2 rounded-xl font-bold">🔄 Ulangi</button>
+        <button onclick="backToKuisMenu()" class="btn-hover bg-gray-200 text-gray-700 px-6 py-2 rounded-xl font-bold">← Kembali</button>
+      </div>
+    </div>`;
+    if (gameScore >= 3) spawnConfetti();
+  }
+}
+
+function backToKuisMenu() {
+  document.getElementById('kuisGame').classList.add('hidden');
+  document.getElementById('kuisMenu').classList.remove('hidden');
+  playClick();
+}
+
+// ===== SDK INITIALIZATION =====
+const defaultConfig = {
+  main_title: 'Media Pembelajaran Interaktif',
+  subtitle: 'Kearsipan',
+  background_color: '#eff6ff',
+  surface_color: '#ffffff',
+  text_color: '#1e3a5f',
+  primary_color: '#2563eb',
+  secondary_color: '#1d4ed8'
+};
+
+let config = { ...defaultConfig };
+
+function applyConfig(c) {
+  document.getElementById('splashTitle').textContent = c.main_title || defaultConfig.main_title;
+  document.getElementById('splashSubtitle').textContent = c.subtitle || defaultConfig.subtitle;
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (c) => { config = c; applyConfig(c); },
+  mapToCapabilities: (c) => ({
+    recolorables: [
+      { get: () => c.background_color || defaultConfig.background_color, set: (v) => { c.background_color = v; window.elementSdk.setConfig({ background_color: v }); document.body.style.background = `linear-gradient(135deg, ${v}, white, ${v})`; } },
+      { get: () => c.surface_color || defaultConfig.surface_color, set: (v) => { c.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => c.text_color || defaultConfig.text_color, set: (v) => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => c.primary_color || defaultConfig.primary_color, set: (v) => { c.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+      { get: () => c.secondary_color || defaultConfig.secondary_color, set: (v) => { c.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); } }
+    ],
+    borderables: [],
+    fontEditable: {
+      get: () => c.font_family || 'Nunito',
+      set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); document.body.style.fontFamily = `${v}, Nunito, sans-serif`; }
+    },
+    fontSizeable: {
+      get: () => c.font_size || 16,
+      set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); document.body.style.fontSize = v + 'px'; }
+    }
+  }),
+  mapToEditPanelValues: (c) => new Map([
+    ['main_title', c.main_title || defaultConfig.main_title],
+    ['subtitle', c.subtitle || defaultConfig.subtitle]
+  ])
+});
+
+// Data SDK
+const dataHandler = { onDataChanged(data) { /* scores stored */ } };
+window.dataSdk.init(dataHandler);
+
+applyConfig(config);
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fe023ad531b9de3',t:'MTc3OTE2MjY0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
